@@ -1,0 +1,14 @@
+{
+  "train_samples": 17268,
+  "test_samples": 4317,
+  "early_warning_horizon_min": 16,
+  "early_warning_roc_auc": 0.9597,
+  "early_warning_f1": 0.678,
+  "fault_type_macro_f1": 0.9629,
+  "load_30m_mae_kw": 15.7,
+  "load_30m_rmse_kw": 31.51,
+  "load_30m_r2": 0.3376,
+  "pv_30m_mae_kw": 6.01,
+  "pv_30m_rmse_kw": 14.67,
+  "pv_30m_r2": 0.9269
+}

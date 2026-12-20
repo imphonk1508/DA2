@@ -1,0 +1,40 @@
+# Môi trường ảo Python
+.venv/
+venv/
+env/
+
+# Cache & file biên dịch của Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# File nén / backup
+*.zip
+*.rar
+*.7z
+*.tar.gz
+
+# File log & dữ liệu sinh ra khi chạy (tuỳ chọn)
+*.log
+scada_audit_log.csv
+bess_scada_history.csv
+# Nếu dataset CSV nặng và có thể tạo lại bằng generate_ai_dataset.py thì bỏ comment dòng dưới:
+bess_ai_dataset.csv
+
+# Model AI nặng (nếu có file .pkl, .joblib, .h5, .pt nặng > 50MB)
+# *.pkl
+# *.joblib
+# *.h5
+# *.pt
+
+# Biến môi trường / thông tin nhạy cảm (mật khẩu, API key)
+.env
+.env.*
+
+# File cấu hình máy cá nhân & hệ điều hành
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini

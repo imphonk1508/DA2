@@ -1,0 +1,8 @@
+numpy
+pandas
+asyncua
+streamlit
+plotly
+matplotlib
+scikit-learn
+joblib
