@@ -1,6 +1,6 @@
-# Mô phỏng Hệ thống Lưu trữ Năng lượng Pin (BESS), Điều khiển P/Q–SOC và Giám sát SCADA qua OPC UA
+# Phát triển Hệ thống Phân tích và Dự báo Vận hành Hệ thống Lưu trữ Năng lượng BESS bằng Trí tuệ Nhân tạo
 
-> **Đồ án 2 — Đề tài T10 (Energy / BESS)**  
+> **Đồ án 2 — Khoa Điện – Điện tử, Trường ĐH Bách Khoa – ĐHQG TP.HCM**  
 > **Giảng viên hướng dẫn:** TS. Trương Đình Châu  
 > **Sinh viên thực hiện:** Cao Thanh Phong (`2312611`) & Nguyễn Hoàng Phong (`2312622`)  
 > **Báo cáo PDF hoàn chỉnh:** [`Báo cáo/Bao_cao_do_an_2.pdf`](Báo%20cáo/Bao_cao_do_an_2.pdf)

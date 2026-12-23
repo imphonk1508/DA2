@@ -29,7 +29,7 @@
     linkcolor=black,
     urlcolor=blue!60!black,
     citecolor=black,
-    pdftitle={Bao cao Do an T10 - BESS OPC UA SCADA AI},
+    pdftitle={Bao cao Do an 2 - Phat trien he thong phan tich va du bao van hanh BESS bang AI},
     pdfauthor={Cao Thanh Phong, Nguyen Hoang Phong}
 }
 
@@ -83,9 +83,9 @@
     \vspace{0.6cm}
     {\fontsize{13}{16}\selectfont \textbf{ĐỀ TÀI:}\par}
     \vspace{0.35cm}
-    {\fontsize{15.5}{21}\selectfont \textbf{MÔ PHỎNG HỆ THỐNG LƯU TRỮ NĂNG LƯỢNG PIN (BESS),\\
-    THIẾT KẾ THUẬT TOÁN ĐIỀU KHIỂN P/Q–SOC VÀ XÂY DỰNG\\
-    HỆ THỐNG GIÁM SÁT SCADA QUA GIAO THỨC OPC UA}\par}
+    {\fontsize{15.5}{21}\selectfont \textbf{PHÁT TRIỂN HỆ THỐNG PHÂN TÍCH VÀ DỰ BÁO\\
+    VẬN HÀNH HỆ THỐNG LƯU TRỮ NĂNG LƯỢNG BESS\\
+    BẰNG TRÍ TUỆ NHÂN TẠO}\par}
 
     \vspace{1.6cm}
     \begin{tabular}{ll}
@@ -119,15 +119,15 @@
 
 \textbf{1. Tính cấp thiết của đề tài:} Sự gia tăng nhanh chóng của điện mặt trời mái nhà (Solar PV) tại các nhà xưởng và tòa nhà thương mại giúp giảm chi phí năng lượng nhưng gây ra biến thiên công suất mạnh theo mây che, dư thừa điện buổi trưa và quá tải phụ tải vào giờ cao điểm buổi tối. Hệ thống lưu trữ năng lượng Pin (\textbf{BESS — Battery Energy Storage System}) là giải pháp then chốt để hấp thụ điện mặt trời dư, cắt đỉnh phụ tải (\textit{Peak Shaving}), dịch chuyển phụ tải theo biểu giá (\textit{TOU}) và hỗ trợ ổn định điện áp lưới (\textit{Volt-VAr}). Việc xây dựng một bản sao số (\textit{Digital Twin}) tích hợp mô hình điện–nhiệt, điều khiển P/Q–SOC, truyền thông công nghiệp \textbf{OPC UA} và giao diện \textbf{SCADA/HMI} phân quyền cho phép kiểm thử toàn diện hệ thống và các sự cố cực đoan trước khi triển khai thực tế.
 
-\textbf{2. Mục tiêu nghiên cứu (bám sát yêu cầu đề tài T10):}
+\textbf{2. Mục tiêu nghiên cứu:}
 \begin{itemize}
     \item Xây dựng mô hình mô phỏng trạm BESS (504 kWh / 250 kVA) gồm trạng thái sạc SOC, suy hao sức khỏe SOH, công suất sạc/xả, công suất tác dụng/phản kháng P/Q, bộ biến tần PCS, đồng hồ đo đếm tại điểm đấu nối chung PCC và hệ thống giới hạn vận hành an toàn.
     \item Thiết kế thuật toán điều khiển P/Q–SOC ở chế độ tự động (AUTO) và thủ công (MANUAL), mở rộng chức năng \textbf{cắt đỉnh phụ tải (Peak Shaving)}, \textbf{sạc giờ thấp điểm (TOU)} và \textbf{hỗ trợ điện áp lưới (Volt-VAr Droop)}.
     \item Xây dựng máy chủ \textbf{OPC UA Server} và giao diện \textbf{SCADA/HMI} có phân quyền truy cập (RBAC), đóng/cắt Hòa lưới và Pin DC trên mô phỏng, ghi nhật ký kiểm toán (\textit{Audit Log}) và điều chỉnh tốc độ mô phỏng.
-    \item Mở rộng xây dựng \textbf{lớp AI hỗ trợ giám sát} (dự báo ngắn hạn 30 phút và cảnh báo sớm sự cố 16 phút) hoạt động dưới lớp bảo vệ cứng theo kiến trúc an toàn 3 lớp (\textit{Defense-in-Depth}).
+    \item Xây dựng \textbf{Phân hệ AI phân tích và dự báo} (dự báo ngắn hạn 30 phút và cảnh báo sớm sự cố 16 phút) hoạt động dưới lớp bảo vệ cứng theo kiến trúc an toàn 3 lớp (\textit{Defense-in-Depth}).
 \end{itemize}
 
-\textbf{3. Phạm vi nghiên cứu và lý do chọn công nghệ Python:} Đối tượng nghiên cứu là trạm BESS LFP quy mô thương mại – công nghiệp 504 kWh (700 Ah, 720 Vdc) ghép nối PCS hai chiều 250 kVA / 200 kW / 150 kVAr, Solar PV 210 kWp và phụ tải 110–240 kW. Trong hai lựa chọn C\#/Python của đề tài T10, nhóm chọn hệ sinh thái \textbf{Python} vì các lý do sau:
+\textbf{3. Phạm vi nghiên cứu và lý do chọn công nghệ Python:} Đối tượng nghiên cứu là trạm BESS LFP quy mô thương mại – công nghiệp 504 kWh (700 Ah, 720 Vdc) ghép nối PCS hai chiều 250 kVA / 200 kW / 150 kVAr, Solar PV 210 kWp và phụ tải 110–240 kW. Nhóm lựa chọn hệ sinh thái \textbf{Python} để phát triển toàn bộ hệ thống vì các lý do sau:
 \begin{itemize}
     \item \textbf{(i) Giao tiếp OPC UA bất đồng bộ:} Thư viện \texttt{asyncua} (\textit{opcua-asyncio}) hỗ trợ đầy đủ chuẩn OPC UA bất đồng bộ trên nền \texttt{asyncio}.
     \item \textbf{(ii) Xử lý toán học và chuỗi thời gian nhanh:} \texttt{NumPy/Pandas} đáp ứng tốt việc giải phương trình vật lý và xử lý bộ dữ liệu 21.600 mẫu.
@@ -140,7 +140,7 @@
 
 \begin{table}[H]
 \centering
-\caption{Các tiêu chí đánh giá thành công (KPIs) của đề tài T10}
+\caption{Các tiêu chí đánh giá thành công (KPIs) của đề tài}
 \small
 \begin{tabularx}{\textwidth}{L{3.5cm} Y L{4.6cm}}
 \toprule
@@ -152,7 +152,7 @@ Kiểm chứng số học (Verification) & Sai số cân bằng nút PCC $< 10^{
 \rowsep
 Hiệu năng OPC UA \& SCADA & Chu kỳ cập nhật ổn định $1.0\text{ s}$; độ trễ đọc lô \texttt{asyncua} + suy luận $< 200\text{ ms}$ ($p_{95}$) & Đo thực nghiệm độ trễ $\text{mean}/p_{95}$ tại $1\times, 10\times, 30\times, 120\times$ \\
 \rowsep
-Lớp mở rộng AI & Cảnh báo sớm 16 phút: $\text{ROC-AUC} > 0.90$, $\text{Recall} > 85\%$; Dự báo PV $+30\text{p}$: $R^2 > 0.85$ & Đánh giá trên tập Test độc lập 6 ngày cuối ($4.317$ mẫu) \\
+Phân hệ AI Phân tích \& Dự báo & Cảnh báo sớm 16 phút: $\text{ROC-AUC} > 0.90$, $\text{Recall} > 85\%$; Dự báo PV $+30\text{p}$: $R^2 > 0.85$ & Đánh giá trên tập Test độc lập 6 ngày cuối ($4.317$ mẫu) \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -174,11 +174,13 @@ Trạm BESS quy mô C\&I gồm năm phân hệ: Tổ hợp Pin LFP (\textit{Batt
     \item \textbf{Thông tư 39/2015/TT-BCT:} Quy định hệ số công suất phụ tải lưới phân phối Việt Nam ($\cos\varphi \ge 0.90$, chọn thiết kế $\cos\varphi = 0.95$).
 \end{itemize}
 
-\subsection{Giao thức OPC UA, SCADA phân quyền và lớp mở rộng AI}
-\textbf{OPC UA (IEC 62541)} tổ chức dữ liệu công nghiệp theo mô hình hướng đối tượng (\textit{Address Space}) gồm \texttt{NamespaceIndex}, \texttt{Object}, \texttt{Variable} và \texttt{NodeId}. Trong đồ án, cả máy chủ và máy khách đều sử dụng thống nhất thư viện \textbf{\texttt{asyncua}} (\textit{opcua-asyncio}) chạy bất đồng bộ trên \texttt{asyncio}. Phía trên là giao diện \textbf{SCADA/HMI} tích hợp kiểm soát truy cập theo vai trò (\textbf{RBAC}: \texttt{admin}/\texttt{viewer}) và ghi \textbf{Audit Log}. Bên cạnh lớp điều khiển quy tắc, lớp mở rộng \textbf{AI (Machine Learning)} đóng vai trò hỗ trợ giám sát: dự báo phụ tải và Solar PV trước 30 phút, đồng thời phát cảnh báo sớm sự cố trước 16 phút.
+\subsection{Giao thức OPC UA, SCADA phân quyền và Tổng quan AI/ML cho BESS}
+\textbf{OPC UA (IEC 62541)} tổ chức dữ liệu công nghiệp theo mô hình hướng đối tượng (\textit{Address Space}) gồm \texttt{NamespaceIndex}, \texttt{Object}, \texttt{Variable} và \texttt{NodeId}. Trong đồ án, cả máy chủ và máy khách đều sử dụng thống nhất thư viện \textbf{\texttt{asyncua}} (\textit{opcua-asyncio}) chạy bất đồng bộ trên \texttt{asyncio}. Phía trên là giao diện \textbf{SCADA/HMI} tích hợp kiểm soát truy cập theo vai trò (\textbf{RBAC}: \texttt{admin}/\texttt{viewer}) và ghi \textbf{Audit Log}.
 
-\subsection{Phân tích yêu cầu đề tài T10 và Kiến trúc tổng thể hệ thống}
-Bám sát đặc tả đề tài T10, đồ án lựa chọn mở rộng \textbf{Peak Shaving + Volt-VAr} thay vì \textit{Frequency Support (P–f)} vì đối tượng là trạm BESS C\&I đấu nối lưới phân phối tích hợp Solar PV 210 kWp, nơi bài toán cắt đỉnh công suất và ổn định điện áp nút PCC có ý nghĩa thực tiễn trực tiếp (trong khi điều tần P–f phù hợp lưới truyền tải lớn hoặc microgrid độc lập có mô hình quán tính máy phát đồng bộ). Kiến trúc tổng thể 4 lớp của hệ thống được trình bày trong Hình~\ref{fig:arch}.
+Trong vận hành trạm BESS tích hợp năng lượng tái tạo, các nghiên cứu ứng dụng \textbf{Trí tuệ nhân tạo / Học máy (AI/ML)} tập trung vào hai bài toán trọng tâm \cite{yang2022}: (i) \textit{dự báo chuỗi thời gian ngắn hạn} cho công suất Solar PV và phụ tải nhằm hỗ trợ lập kế hoạch sạc/xả (từ mô hình thống kê ARIMA, cây quyết định tăng cường Gradient Boosting đến mạng học sâu tuần tự LSTM/Transformer); và (ii) \textit{phát hiện bất thường và cảnh báo sớm sự cố điện–nhiệt}, nơi dữ liệu bị mất cân bằng lớp nghiêm trọng (tỷ lệ sự cố $<1\%$). Đối với hệ thống thời gian thực chạy trên CPU phổ thông với tập dữ liệu dạng bảng 21.600 mẫu, đồ án lựa chọn \texttt{RandomForestClassifier} \cite{breiman2001} và \texttt{HistGradientBoostingRegressor} \cite{friedman2001,scikit-learn} thay vì các mô hình Deep Learning (LSTM/Transformer) vì ba lý do kỹ thuật: (a) đảm bảo \textbf{độ trễ suy luận tổng dưới 120 ms trên CPU} mà không cần GPU, đáp ứng dư dả chu kỳ SCADA 1.0 giây; (b) hạn chế quá khớp (\textit{overfitting}) trên dữ liệu bảng cỡ trung bình; và (c) cho phép giải thích trực tiếp mức độ quan trọng của từng đặc trưng vật lý (\textit{Feature Importance}), phù hợp yêu cầu minh bạch trong hệ thống an toàn công nghiệp.
+
+\subsection{Phân tích yêu cầu bài toán và Kiến trúc tổng thể hệ thống}
+Xuất phát từ yêu cầu thực tiễn của trạm BESS C\&I đấu nối lưới phân phối tích hợp Solar PV 210 kWp, đồ án lựa chọn tích hợp \textbf{Peak Shaving + Volt-VAr} thay vì \textit{Frequency Support (P–f)} vì bài toán cắt đỉnh công suất và ổn định điện áp nút PCC có ý nghĩa vận hành trực tiếp (trong khi điều tần P–f phù hợp lưới truyền tải lớn hoặc microgrid độc lập có mô hình quán tính máy phát đồng bộ). Kiến trúc tổng thể 4 lớp của hệ thống được trình bày trong Hình~\ref{fig:arch}.
 
 \begin{figure}[H]
     \centering
@@ -275,6 +277,18 @@ Trạng thái sạc $\mathrm{SOC}$, nhiệt độ $T$ và suy hao sức khỏe $
     \Delta\mathrm{SOH} &= |\Delta\mathrm{SOC}| \cdot 3\times 10^{-5} \cdot e^{0.035\max(0,\,T-25)} \cdot \left(1 + 0.5\,C_{\mathrm{rate}}^2\right) \label{eq:soh}
 \end{align}
 
+\begin{lstlisting}[caption={Đoạn mã lõi giải cân bằng công suất bậc 2 cực DC trong \texttt{bess\_model.py}}]
+p_dc_w = float(p_dc_req_kw) * 1000.0
+discriminant = (ocv ** 2) - 4.0 * self.r_internal * p_dc_w
+if discriminant >= 0.0:
+    self.i_dc = float((ocv - np.sqrt(discriminant)) / (2.0 * self.r_internal))
+    self.p_dc_kw = float(p_dc_req_kw)
+else:
+    self.i_dc = float(ocv / (2.0 * self.r_internal))
+    self.p_dc_kw = float((ocv * self.i_dc - self.r_internal * (self.i_dc ** 2)) / 1000.0)
+self.v_dc = float(ocv - self.i_dc * self.r_internal)
+\end{lstlisting}
+
 \subsection{Mô hình PCS, Đồng hồ đo đếm PCC Meter và Môi trường 4 chế độ thời tiết}
 Bộ biến tần hai chiều PCS thực thi lệnh $P_{\mathrm{cmd}}, Q_{\mathrm{cmd}}$ dưới ràng buộc tốc độ biến thiên $\Delta P_{\max} = R_{\mathrm{ramp}}(\Delta t/60)$ (tăng $\times 5$ lần khi Fast Ramp-Down do Interlock; cắt tức thời về 0 khi Trip) và đường tròn công suất biểu kiến:
 \begin{equation}
@@ -304,7 +318,7 @@ Tầng điều độ sử dụng kiến trúc \textbf{Rule-based / Heuristic EMS
 
 % ==================== CHƯƠNG 3 ====================
 \clearpage
-\section{Thiết kế hệ thống OPC UA, giao diện SCADA và lớp mở rộng AI}
+\section{Thiết kế hệ thống OPC UA, giao diện SCADA và phân hệ AI phân tích và dự báo}
 
 \subsection{Lõi mô phỏng thống nhất và OPC UA Server (\texttt{asyncua})}
 Mọi chế độ chạy (trực tuyến qua OPC UA, sinh dữ liệu 30 ngày, V\&V và kiểm thử tự động) đều gọi chung \texttt{BESSSimulator.step()} theo trình tự cố định 6 bước để tránh lệch vòng lặp. Máy chủ OPC UA được xây dựng bằng \textbf{\texttt{asyncua.Server}} tại \texttt{opc.tcp://127.0.0.1:4840/freeopcua/server/} (Namespace \texttt{http://bess.simulation.vn}, \texttt{NamespaceIndex = 2}), đối tượng \texttt{BESS\_Station} chứa \textbf{38 Tag} (Phụ lục A). Lịch sử vận hành được gom vào bộ đệm RAM (\texttt{LOG\_BUFFER\_SIZE = 5}) rồi ghi bất đồng bộ xuống CSV qua \texttt{asyncio.to\_thread}. Phía Client đặt \texttt{timeout = 3.0 s} để xử lý mất kết nối an toàn. \textit{Hạn chế bảo mật:} triển khai cục bộ hiện dùng \texttt{SecurityPolicy = None} (chưa bật mã hóa chứng chỉ X.509); khi triển khai mạng nhà máy cần kích hoạt \texttt{Basic256Sha256}.
@@ -317,8 +331,48 @@ Hệ thống xác thực người dùng lưu mật khẩu dưới dạng băm \t
     \item \textbf{Tối ưu hiệu năng hiển thị:} Phía SCADA Client dùng \texttt{asyncio.gather} phân giải song song node và gọi hàm đọc lô bất đồng bộ \texttt{await client.read\_values(read\_nodes)} (1 gói mạng thay vì 30+ lượt đọc tuần tự), kết hợp \texttt{@st.fragment(run\_every=1.0)} làm mới cục bộ vùng thông số và 4 đồ thị Plotly mượt mà không làm giật thanh điều khiển.
 \end{itemize}
 
-\subsection{Lớp mở rộng AI: Dữ liệu, Kiến trúc An toàn 3 Lớp và Cơ chế Fallback}
-Bộ dữ liệu 30 ngày (21.600 mẫu, seed = 42) có phân bố nhãn thực tế: \texttt{Alarm\_Code 0}: 21.419 (99.16\%), \texttt{1}: 26 (0.12\%), \texttt{2}: 36 (0.17\%), \texttt{3}: 53 (0.25\%), \texttt{4}: 66 (0.31\%). Từ 10 tín hiệu đo, hệ thống trích xuất \textbf{19 đặc trưng} (gồm $\sin/\cos$ giờ trong ngày, tốc độ $\Delta T/\Delta t$, $\Delta V_{\mathrm{DC}}/\Delta t$ được chuẩn hóa theo \texttt{120 / dt\_sec} để đúng ở mọi tốc độ demo, lag 10 phút, trung bình trượt 30 phút và nội trở ước lượng $R_{\mathrm{est}}$). Để chống rò rỉ dữ liệu chuỗi thời gian (\textit{Data Leakage}), sau khi loại bỏ 15 bước cuối cùng không có nhãn tương lai $+30$ phút (còn 21.585 mẫu hợp lệ từ tổng số 21.600 mẫu), dữ liệu được chia đúng theo trình tự thời gian: \textbf{24 ngày đầu (17.268 mẫu) Train} và \textbf{6 ngày cuối (4.317 mẫu) Test}. Ba mô hình được huấn luyện gồm: Cảnh báo sớm 16 phút (8 bước, \texttt{RandomForestClassifier} có \texttt{class\_weight='balanced\_subsample'}), Phân loại \texttt{Alarm\_Code} (0–4) (\texttt{RandomForestClassifier}), và Dự báo $+30$ phút (\texttt{HistGradientBoostingRegressor}).
+\subsection{Phân hệ AI Phân tích \& Dự báo: Đặc trưng, Siêu tham số và An toàn 3 Lớp}
+Bộ dữ liệu 30 ngày (21.600 mẫu, seed = 42) có phân bố nhãn thực tế: \texttt{Alarm\_Code 0}: 21.419 (99.16\%), \texttt{1}: 26 (0.12\%), \texttt{2}: 36 (0.17\%), \texttt{3}: 53 (0.25\%), \texttt{4}: 66 (0.31\%). Từ 10 tín hiệu đo lường gốc, hệ thống trích xuất \textbf{19 đặc trưng đầu vào} dùng chung cho cả pha huấn luyện và suy luận trực tuyến để tránh lệch phân bố (\textit{train/serving skew}), được tổng hợp tại Bảng~\ref{tab:ai_features}. Để chống rò rỉ dữ liệu chuỗi thời gian (\textit{Data Leakage}), sau khi loại bỏ 15 bước cuối cùng không có nhãn tương lai $+30$ phút (còn 21.585 mẫu hợp lệ từ tổng số 21.600 mẫu), dữ liệu được chia đúng theo trình tự thời gian: \textbf{24 ngày đầu (17.268 mẫu) Train} và \textbf{6 ngày cuối (4.317 mẫu) Test}. Cấu hình siêu tham số chính của 3 mô hình học máy được trình bày tại Bảng~\ref{tab:ai_hyperparams}.
+
+\begin{table}[H]
+\centering
+\caption{Tóm tắt 19 đặc trưng đầu vào của phân hệ AI (\texttt{bess\_ai\_engine.py})}
+\label{tab:ai_features}
+\small
+\begin{tabularx}{\textwidth}{L{3.5cm} C{1.3cm} L{5.0cm} Y}
+\toprule
+\textbf{Nhóm đặc trưng} & \textbf{Số lượng} & \textbf{Tên đặc trưng} & \textbf{Ý nghĩa kỹ thuật} \\
+\midrule
+Đo lường tức thời & 10 & \texttt{P\_PV\_kW}, \texttt{P\_Load\_kW}, \texttt{P\_BESS\_kW}, \texttt{Q\_BESS\_kVAr}, \texttt{SOC}, \texttt{V\_DC}, \texttt{I\_DC}, \texttt{Temp\_C}, \texttt{Grid\_V\_pu}, \texttt{Ambient\_Temp\_C} & Phản ánh trạng thái điện–nhiệt tức thời của Pin, PCS, PV, Phụ tải và lưới PCC. \\
+\rowsep
+Thời gian chu kỳ & 2 & \texttt{hour\_sin}, \texttt{hour\_cos} & Mã hóa tuần hoàn giờ trong ngày ($24\text{h}$) liên tục tại mốc 00:00. \\
+\rowsep
+Tốc độ biến thiên (chuẩn hóa \texttt{dt\_sec}) & 2 & \texttt{temp\_delta\_1}, \texttt{v\_dc\_delta\_1} & Đạo hàm nhiệt độ $\Delta T$ và điện áp $\Delta V_{\mathrm{DC}}$ nhân hệ số \texttt{120 / dt\_sec} để đồng nhất ở cả $1\times\text{–}120\times$. \\
+\rowsep
+Độ trễ \& Trung bình trượt & 4 & \texttt{p\_pv\_lag5}, \texttt{p\_load\_lag5}, \texttt{p\_pv\_roll15}, \texttt{p\_load\_roll15} & Giá trị trễ 10 phút (5 bước) và trung bình trượt 30 phút (15 bước) nắm bắt quán tính mây và xu hướng tải. \\
+\rowsep
+Ước lượng vật lý & 1 & \texttt{r\_est\_ohm} & Nội trở ước lượng tức thời $R_{\mathrm{est}} \approx |\mathrm{OCV}(\mathrm{SOC}) - V_{\mathrm{DC}}| / |I_{\mathrm{DC}}|$ phát hiện sớm bất thường điện trở. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Cấu hình siêu tham số chính của 3 mô hình học máy (\texttt{train\_ai\_models.py})}
+\label{tab:ai_hyperparams}
+\small
+\begin{tabularx}{\textwidth}{L{3.2cm} L{5.4cm} Y}
+\toprule
+\textbf{Bài toán / Mô hình} & \textbf{Thuật toán (\texttt{scikit-learn})} & \textbf{Siêu tham số chính} \\
+\midrule
+Cảnh báo sớm sự cố (16 phút / 8 bước) & \texttt{RandomForestClassifier} \cite{breiman2001} & \texttt{n\_estimators = 160}, \texttt{max\_depth = 12}, \texttt{min\_samples\_leaf = 3}, \texttt{class\_weight = 'balanced\_subsample'}, \texttt{random\_state = 42} \\
+\rowsep
+Phân loại trạng thái \texttt{Alarm\_Code} (0–4) & \texttt{RandomForestClassifier} \cite{breiman2001} & \texttt{n\_estimators = 160}, \texttt{max\_depth = 14}, \texttt{min\_samples\_leaf = 2}, \texttt{class\_weight = 'balanced\_subsample'}, \texttt{random\_state = 42} \\
+\rowsep
+Dự báo ngắn hạn $+30$ phút (\texttt{P\_Load} \& \texttt{P\_PV}) & \texttt{HistGradientBoostingRegressor} \cite{friedman2001,scikit-learn} & \texttt{max\_iter = 180}, \texttt{max\_depth = 8}, \texttt{learning\_rate = 0.05}, \texttt{l2\_regularization = 1.0}, \texttt{random\_state = 42} \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \begin{table}[H]
 \centering
@@ -339,18 +393,6 @@ Bộ dữ liệu 30 ngày (21.600 mẫu, seed = 42) có phân bố nhãn thực 
 \end{table}
 
 \textbf{Cơ chế Fallback:} Nếu thiếu file model \texttt{.joblib} hoặc suy luận phát sinh ngoại lệ, \texttt{BESSAIEngine} tự trả về \texttt{ai\_ready = False}, \texttt{derate\_factor = 1.0} và hệ thống tự động hồi về chế độ \texttt{AUTO} thuần túy với toàn bộ Lớp 1 bảo vệ cứng vẫn hoạt động nguyên vẹn.
-
-\begin{lstlisting}[caption={Đoạn mã lõi giải cân bằng công suất bậc 2 cực DC trong \texttt{bess\_model.py}}]
-p_dc_w = float(p_dc_req_kw) * 1000.0
-discriminant = (ocv ** 2) - 4.0 * self.r_internal * p_dc_w
-if discriminant >= 0.0:
-    self.i_dc = float((ocv - np.sqrt(discriminant)) / (2.0 * self.r_internal))
-    self.p_dc_kw = float(p_dc_req_kw)
-else:
-    self.i_dc = float(ocv / (2.0 * self.r_internal))
-    self.p_dc_kw = float((ocv * self.i_dc - self.r_internal * (self.i_dc ** 2)) / 1000.0)
-self.v_dc = float(ocv - self.i_dc * self.r_internal)
-\end{lstlisting}
 
 % ==================== CHƯƠNG 4 ====================
 \clearpage
@@ -394,7 +436,7 @@ Hình~\ref{fig:3days} minh họa chuỗi thời gian 3 ngày: đường Solar PV
     \label{fig:eda}
 \end{figure}
 
-\subsection{Kết quả đánh giá lớp mở rộng AI trên tập Test (6 ngày cuối)}
+\subsection{Kết quả đánh giá phân hệ AI phân tích và dự báo trên tập Test (6 ngày cuối)}
 Bảng~\ref{tab:ai_eval}, Hình~\ref{fig:ai_fault} và Hình~\ref{fig:ai_fc} tổng hợp kết quả đánh giá trên tập Test độc lập gồm 4.317 mẫu (6 ngày cuối):
 
 \begin{table}[H]
@@ -410,9 +452,33 @@ Cảnh báo sớm 16 phút ($\text{support} = 22$ mẫu dương) & $\text{ROC-AU
 \rowsep
 Phân loại \texttt{Alarm\_Code} (0–4) & $\text{Macro } F_1 = 0.9629$ & Phân biệt rõ 5 trạng thái vận hành và sự cố. \\
 \rowsep
-Dự báo Solar PV (+30p) & $\text{MAE}=6.01\text{ kW}$; $\text{RMSE}=14.67\text{ kW}$; $R^2=0.9269$ & Bám sát quỹ đạo bức xạ cả ngày nắng lẫn ngày mưa dầm 26/06. \\
+Dự báo Solar PV (+30p) & $\text{MAE}=6.01\text{ kW}$; $\text{RMSE}=14.67\text{ kW}$; $R^2=0.9269$ & Bám tốt quỹ đạo bức xạ trong các ngày nắng đẹp, tuy nhiên \textbf{bị vọt lố vào trưa ngày mưa dầm 26/06} (thực tế $\approx 40\text{ kW}$, dự báo vọt tới $\approx 185\text{ kW}$ do chuyển chế độ thời tiết đột ngột mà không có biến dự báo khí tượng ngoại sinh) và \textbf{xuất hiện nhiễu dương nhỏ ban đêm ($\approx 30\text{ kW}$ lúc 01:00–02:00 ngày 25/06)}. Cần bổ sung bước hậu xử lý kẹp biên vật lý $P_{\mathrm{PV}}=0$ ngoài khung giờ có nắng (trước 06:00 và sau 18:00). \\
 \rowsep
 Dự báo Phụ tải (+30p) & $\text{MAE}=15.70\text{ kW}$; $\text{RMSE}=31.51\text{ kW}$; $R^2=0.3376$ & Bám tốt phụ tải nền; RMSE tăng do xung sự cố quá tải đột biến (310–500 kW) trên tập Test không thể đoán trước 30 phút. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Đối chiếu hiệu năng AI với mô hình Cơ sở (Baseline) và Hậu xử lý kẹp biên PV trên tập Test ($4.317$ mẫu)}
+\label{tab:ai_baseline}
+\small
+\begin{tabularx}{\textwidth}{L{3.2cm} L{4.2cm} L{4.1cm} Y}
+\toprule
+\textbf{Bài toán} & \textbf{Mô hình / Phương pháp} & \textbf{Chỉ số định lượng} & \textbf{Nhận xét đối chiếu} \\
+\midrule
+Dự báo Solar PV ($+30\text{p}$) & Persistence Baseline ($P_t$) & $\text{MAE}=7.12$; $\text{RMSE}=12.22$; $R^2=0.9493$ & Bám tốt ngày mưa đều nhưng trễ pha khi nắng lên/xuống. \\
+\rowsep
+Dự báo Solar PV ($+30\text{p}$) & \texttt{HGB} + Kẹp biên ban đêm ($P_{\mathrm{PV}}=0$ ngoài 5:30–18:30) & $\text{MAE}=\mathbf{5.74}$; $\text{RMSE}=14.54$; $R^2=0.9282$ & \textbf{Giảm 19.4\% MAE} so với Persistence; triệt tiêu \textbf{276} mẫu nhiễu đêm (max $30.65\text{ kW} \to 0$). \\
+\rowsep
+Dự báo Phụ tải ($+30\text{p}$) & Persistence Baseline ($P_t$) & $\text{MAE}=20.02$; $\text{RMSE}=40.40$; $R^2=-0.0888$ & Sai số lớn, tệ hơn dự báo trung bình ($R^2 < 0$). \\
+\rowsep
+Dự báo Phụ tải ($+30\text{p}$) & \texttt{HistGradientBoosting} & $\text{MAE}=\mathbf{15.70}$; $\text{RMSE}=\mathbf{31.51}$; $R^2=\mathbf{0.3376}$ & \textbf{Giảm 21.6\% MAE} và \textbf{22.0\% RMSE} so với Persistence. \\
+\rowsep
+Cảnh báo sớm 16p (22 mẫu dương) & Luật ngưỡng tĩnh ($T\ge 45^\circ\text{C}$ hoặc $V_{\mathrm{DC}}$ biên) & $\text{Recall}=63.64\%$ ($14/22$); $\text{Prec}=100\%$; $F_1=0.7778$; $\text{FAR}=0.00\%$ & Không báo giả nhưng \textbf{bỏ sót 8/22 ca} ở giai đoạn khởi phát sớm. \\
+\rowsep
+Cảnh báo sớm 16p (22 mẫu dương) & \texttt{RandomForestClassifier} (19 đặc trưng) & $\text{Recall}=\mathbf{90.91\%}$ ($20/22$); $\text{Prec}=54.05\%$; $F_1=0.6780$; $\text{FAR}=0.40\%$ & \textbf{Tăng Recall thêm +27.3\%} (giảm bỏ sót từ 8 xuống 2 ca), FAR chỉ $0.40\%$. \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -492,11 +558,11 @@ Các hình ảnh vận hành thực tế của giao diện SCADA/HMI kết nối
 
 \begin{table}[H]
 \centering
-\caption{Bảng đối chiếu Mục tiêu đề tài T10 – Kết quả đạt được – Minh chứng}
+\caption{Bảng đối chiếu Mục tiêu đề tài – Kết quả đạt được – Minh chứng}
 \small
 \begin{tabularx}{\textwidth}{L{4.5cm} Y L{4.0cm}}
 \toprule
-\textbf{Yêu cầu đề tài T10} & \textbf{Kết quả đạt được} & \textbf{Minh chứng} \\
+\textbf{Mục tiêu đề tài} & \textbf{Kết quả đạt được} & \textbf{Minh chứng} \\
 \midrule
 Mô hình BESS (SOC, SOH, P/Q, PCS, Meter, giới hạn) & Mô hình OCV–$R_{\text{int}}$, PCS 250 kVA, Meter PCC, 4 chế độ thời tiết (có mưa dầm) & Mục 2.2–2.3; Hình~\ref{fig:vv24h}; $2.84\times 10^{-14}\text{ kW}$ \\
 \rowsep
@@ -504,16 +570,16 @@ Mô hình BESS (SOC, SOH, P/Q, PCS, Meter, giới hạn) & Mô hình OCV–$R_{\
 \rowsep
 OPC UA Server \& SCADA Dashboard & \texttt{asyncua} (38 Tag), SCADA đọc lô (16.6 ms), RBAC PBKDF2-SHA256 + Audit Log & Mục 3.1–3.2; Bảng~\ref{tab:latency}; Hình~\ref{fig:scada_login}–\ref{fig:scada_audit}; Phụ lục A–B \\
 \rowsep
-Lớp mở rộng AI hỗ trợ giám sát & 3 mô hình AI ($\text{ROC-AUC}=0.9597$, PV $R^2=0.9269$), 3 lớp an toàn + Demo $10\times$ & Bảng~\ref{tab:defense}, \ref{tab:ai_eval}; Hình~\ref{fig:ai_fault}–\ref{fig:ai_fc} \\
+Phân hệ AI Phân tích \& Dự báo hỗ trợ giám sát & 3 mô hình AI ($\text{ROC-AUC}=0.9597$, PV $R^2=0.9269$), 3 lớp an toàn + Demo $10\times$ & Bảng~\ref{tab:defense}, \ref{tab:ai_eval}; Hình~\ref{fig:ai_fault}–\ref{fig:ai_fc} \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\textbf{Hạn chế và Hướng phát triển:} Mô hình hiện gộp mức Pack (chưa xét lệch cell và nhánh RC động), kênh OPC UA local chưa bật mã hóa X.509 và EMS mới dừng ở dạng quy tắc (\textit{Rule-based}). Hướng phát triển tiếp theo bao gồm: (i) bổ sung phân tích kinh tế theo biểu giá 3 khung giờ của EVN; (ii) mở rộng điều tần \textit{Frequency Support (P–f)} cho chế độ microgrid độc lập; và (iii) thử nghiệm \textit{Hardware-in-the-Loop (HIL)} kết nối với PLC công nghiệp thực tế có chứng chỉ bảo mật X.509.
+\textbf{Hạn chế và Hướng phát triển:} Hệ thống hiện tồn tại bốn hạn chế chính: (a) \textbf{dữ liệu tổng hợp và khoảng cách \textit{sim-to-real} (\textit{Synthetic Data / Sim-to-Real Gap}):} toàn bộ 21.600 mẫu huấn luyện và kiểm thử mô hình AI đều được sinh từ bộ mô phỏng Digital Twin, chưa đối chiếu trên dữ liệu SCADA nhà máy thực tế; (b) mô hình Pin hiện gộp mức Pack (chưa xét lệch cell và nhánh RC động); (c) kênh OPC UA cục bộ chưa bật mã hóa X.509; và (d) EMS mới dừng ở dạng quy tắc (\textit{Rule-based}), dự báo PV ngày mưa dầm còn hiện tượng vọt lố khi thiếu biến khí tượng ngoại sinh. Hướng phát triển tiếp theo bao gồm: (i) thu thập dữ liệu vận hành thực tế và thông tin thời tiết ngoại sinh để huấn luyện lại (\textit{retrain}) phân hệ AI nhằm thu hẹp khoảng cách \textit{sim-to-real}; (ii) tích hợp bài toán tối ưu hóa kinh tế theo biểu giá 3 khung giờ của EVN; (iii) mở rộng điều tần \textit{Frequency Support (P–f)} cho chế độ microgrid độc lập; và (iv) thử nghiệm \textit{Hardware-in-the-Loop (HIL)} kết nối với PLC công nghiệp thực tế có chứng chỉ bảo mật X.509.
 
 % ==================== TÀI LIỆU THAM KHẢO ====================
 \clearpage
-\begin{thebibliography}{9}
+\begin{thebibliography}{13}
 \bibitem{ieee1547} IEEE Std 1547-2018, \textit{IEEE Standard for Interconnection and Interoperability of Distributed Energy Resources with Associated Electric Power Systems Interfaces}, IEEE, 2018.
 \bibitem{iec62933} IEC 62933-5-2, \textit{Electrical Energy Storage (EES) Systems — Safety Requirements for Grid-Integrated EES Systems}, IEC, 2020.
 \bibitem{nfpa855} UL 9540A / NFPA 855, \textit{Standard for the Installation of Stationary Energy Storage Systems}, NFPA, 2023.
@@ -523,6 +589,10 @@ Lớp mở rộng AI hỗ trợ giám sát & 3 mô hình AI ($\text{ROC-AUC}=0.9
 \bibitem{plett} G. L. Plett, \textit{Battery Management Systems, Volume I: Battery Modeling} (Equivalent Circuit OCV–Rint Models), Artech House, 2015.
 \bibitem{owasp} OWASP Foundation, \textit{Password Storage Cheat Sheet (PBKDF2-HMAC-SHA256)}, 2024.
 \bibitem{asyncua} FreeOpcUa Project, \textit{opcua-asyncio (asyncua) Documentation}, \url{https://github.com/FreeOpcUa/opcua-asyncio}.
+\bibitem{breiman2001} L. Breiman, ``Random Forests,'' \textit{Machine Learning}, vol. 45, no. 1, pp. 5–32, 2001.
+\bibitem{friedman2001} J. H. Friedman, ``Greedy Function Approximation: A Gradient Boosting Machine,'' \textit{Annals of Statistics}, vol. 29, no. 5, pp. 1189–1232, 2001.
+\bibitem{scikit-learn} F. Pedregosa et al., ``Scikit-learn: Machine Learning in Python,'' \textit{Journal of Machine Learning Research}, vol. 12, pp. 2825–2830, 2011.
+\bibitem{yang2022} D. Yang, W. Wang, C. A. Gueymard et al., ``A Review of Solar Forecasting, Its Dependence on Atmospheric Sciences and Implications for Grid Integration: Towards Carbon Neutrality,'' \textit{Renewable and Sustainable Energy Reviews}, vol. 161, 112348, 2022.
 \end{thebibliography}
 
 % ==================== PHỤ LỤC ====================
@@ -546,7 +616,7 @@ Bảo vệ (4) & \texttt{Alarm\_Message}, \texttt{Alarm\_Code}, \texttt{Interloc
 \rowsep
 KPI (3) & \texttt{KPI\_Energy\_Charged\_kWh}, \texttt{KPI\_Energy\_Discharged\_kWh}, \texttt{KPI\_RoundTrip\_Eff} & Double & R \\
 \rowsep
-AI Mở rộng (5) & \texttt{AI\_Pred\_Load\_kW}, \texttt{AI\_Pred\_PV\_kW}, \texttt{AI\_Fault\_Prob\_Pct}, \texttt{AI\_Action}, \texttt{AI\_Advisory\_Msg} & Double / Str & R \\
+Phân hệ AI (5) & \texttt{AI\_Pred\_Load\_kW}, \texttt{AI\_Pred\_PV\_kW}, \texttt{AI\_Fault\_Prob\_Pct}, \texttt{AI\_Action}, \texttt{AI\_Advisory\_Msg} & Double / Str & R \\
 \rowsep
 Điều khiển Admin (12) & \texttt{Ctrl\_Mode}, \texttt{Ctrl\_P\_Setpoint\_kW}, \texttt{Ctrl\_Q\_Setpoint\_kVAr}, \texttt{Ctrl\_Grid\_Breaker}, \texttt{Ctrl\_Battery\_Breaker}, \texttt{Ctrl\_Peak\_Threshold\_kW}, \texttt{Ctrl\_TOU\_Target\_SOC}, \texttt{Ctrl\_Sim\_Dt\_Sec}, \texttt{Sim\_Scenario}, \texttt{Trigger\_Scenario\_Init}, \texttt{Ctrl\_Reset\_Trip}, \texttt{Ctrl\_Repair\_Cooling} & Str / Double / Bool & R/W \\
 \bottomrule
