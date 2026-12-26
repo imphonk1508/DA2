@@ -33,6 +33,9 @@ bess_ai_dataset.csv
 .env
 .env.*
 
+# Thư mục báo cáo (không sao lưu lên Git)
+Báo cáo/
+
 # File cấu hình máy cá nhân & hệ điều hành
 .vscode/
 .DS_Store
