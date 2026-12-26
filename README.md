@@ -37,7 +37,7 @@ Dự án xây dựng một hệ thống **Digital Twin – EMS – OPC UA – SC
 
 | Tệp / Thư mục | Vai trò chính |
 | :--- | :--- |
-| `bess_model.py` | Mô hình vật lý Pin LFP (OCV–$R_{\text{int}}$, nhiệt, SOH), PCS 250 kVA, PCC Meter, PV/Load |
+| `bess_model.py` | Mô hình vật lý Pin LFP (**OCV** – $R_{\mathrm{int}}$, nhiệt, SOH), PCS 250 kVA, PCC Meter, PV/Load |
 | `bess_controller.py` | Bộ điều khiển EMS (Peak Shaving, TOU, Volt-VAr), bảo vệ cứng, Auto-Reclosing Lockout |
 | `bess_simulator.py` | Động cơ mô phỏng hợp nhất `BESSSimulator` (chế độ Hòa lưới/Độc lập, Cô lập Pin, 6 kịch bản sự cố) |
 | `bess_ai_engine.py` | Bộ suy luận AI thời gian thực (19 đặc trưng) và logic an toàn 3 lớp *Defense-in-Depth* |
