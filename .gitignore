@@ -33,8 +33,9 @@ bess_ai_dataset.csv
 .env
 .env.*
 
-# Thư mục báo cáo (không sao lưu lên Git)
-Báo cáo/
+# Thư mục báo cáo (chỉ giữ lại bản PDF hoàn chỉnh trên GitHub)
+Báo cáo/*
+!Báo cáo/Bao_cao_do_an_2.pdf
 
 # File cấu hình máy cá nhân & hệ điều hành
 .vscode/

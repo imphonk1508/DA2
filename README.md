@@ -15,7 +15,7 @@ Dự án xây dựng một hệ thống **Digital Twin – EMS – OPC UA – SC
 - **Mô hình vật lý BESS (`bess_model.py`):**
   - Mô hình điện tương đương **OCV–$R_{\text{int}}$** nội suy theo SOC, giải phương trình bậc hai dòng DC $I_{\mathrm{DC}}$ chính xác.
   - Mô hình nhiệt tập trung (Lumped Thermal) có quạt/điều hòa HVAC, nhiệt sự cố $Q_{\text{fault}}$ và cô lập nhiệt khi chạm chập.
-  - Suy hao dung lượng SOH theo chu kỳ và lịch; 4 chế độ thời tiết (nắng đẹp, mây rải rác, mây dày, **mưa dầm/âm u** 6–18%).
+  - Suy hao dung lượng SOH theo chu kỳ và lịch; 4 chế độ thời tiết (`45%` nắng đẹp, `28%` mây rải rác, `15%` u ám, `12%` **mưa dầm/âm u** 6–18%).
   - Giới hạn PCS 250 kVA ưu tiên công suất tác dụng $P$, tốc độ biến thiên (*Ramp-rate*) $60\text{ kW/phút}$ và đồng hồ đo đếm PCC.
 - **Thuật toán điều khiển EMS & Bảo vệ (`bess_controller.py`):**
   - Chế độ **AUTO**, **MANUAL** và **AI-AUTO**.
@@ -27,9 +27,9 @@ Dự án xây dựng một hệ thống **Digital Twin – EMS – OPC UA – SC
   - Giao diện web thời gian thực bằng `Streamlit` + `Plotly`, đọc lô `await client.read_values(...)` (~16.6 ms) và làm mới cục bộ `@st.fragment(run_every=1.0)`.
   - Phân quyền truy cập **RBAC** (`admin` / `viewer`) với mật khẩu băm **PBKDF2-HMAC-SHA256** (100.000 vòng), chặn quyền ở cả UI lẫn Backend.
   - Đóng/cắt **Hòa lưới (Islanded)** và **Pin DC (Isolated)** mô phỏng, chỉnh tốc độ mô phỏng **`1x / 10x / 30x / 120x`**, và ghi **Nhật ký Kiểm toán (`scada_audit_log.csv`)**.
-- **Lớp mở rộng AI hỗ trợ giám sát (`bess_ai_engine.py`, `train_ai_models.py`):**
+- **Phân hệ AI Phân tích & Dự báo (`bess_ai_engine.py`, `train_ai_models.py`, `evaluate_ai_baselines.py`):**
   - 3 mô hình `scikit-learn` (19 đặc trưng vật lý + đạo hàm chuẩn hóa theo `dt_sec`): Dự báo ngắn hạn `+30 phút` (Solar PV & Phụ tải), Phân loại sự cố `Alarm_Code 0–4`, và **Cảnh báo sớm sự cố 16 phút**.
-  - Kiến trúc an toàn 3 lớp (**Defense-in-Depth**): AI chỉ được phép giảm tải (`PRE_DERATING`) hoặc đề xuất ngắt phòng ngừa (`PREVENTIVE_SHUTDOWN`) dưới sự kiểm soát của lớp bảo vệ cứng và không được tự ý Reset.
+  - Kiến trúc an toàn 3 lớp (**Defense-in-Depth**): `40–70%` (`ADVISORY`), `70–90%` (`PRE_DERATING` còn `65%`), `≥ 90%` + Khóa xác nhận mô phỏng (`PREVENTIVE_SHUTDOWN`), không vượt quyền lớp bảo vệ cứng và không tự ý Reset.
 
 ---
 
@@ -46,10 +46,12 @@ Dự án xây dựng một hệ thống **Digital Twin – EMS – OPC UA – SC
 | `scada_auth.py` | Xác thực PBKDF2-HMAC-SHA256, quản lý phân quyền `admin/viewer` và ghi `scada_audit_log.csv` |
 | `generate_ai_dataset.py` | Sinh tập dữ liệu mô phỏng 30 ngày (`21.600` mẫu, chu kỳ 2 phút) có kịch bản thời tiết & sự cố |
 | `train_ai_models.py` | Huấn luyện & đánh giá 3 mô hình AI theo chia chuỗi thời gian 24/6 ngày, lưu vào `models/` |
-| `sim_verification_and_plots.py` | Kiểm chứng toán học V&V (bảo toàn năng lượng, công suất) và xuất biểu đồ 24h / 3 ngày / 1 tháng |
+| `evaluate_ai_baselines.py` | Đối chiếu AI với mô hình Cơ sở (Persistence, Luật ngưỡng tĩnh) và kiểm chứng kẹp biên vật lý PV ban đêm |
+| `plot_ai_dataset.py` | Xuất 4 đồ thị phân tích EDA, chuỗi 3 ngày và báo cáo vận hành 1 tháng (`30 ngày`) |
+| `sim_verification_and_plots.py` | Kiểm chứng toán học V&V (cân bằng công suất, đếm Coulomb) và xuất biểu đồ chuẩn 22 giờ |
 | `test_bess_qa.py` | Bộ kiểm thử tự động `unittest` gồm **13 test case** phủ toàn bộ logic vật lý, bảo vệ, RBAC và AI |
-| `models/` | Các file mô hình AI đã huấn luyện sẵn (`.joblib`) |
-| `Báo cáo/` | Báo cáo Đồ án 2 (`Bao_cao_do_an_2.pdf`, mã nguồn `.tex` và toàn bộ hình ảnh 300 DPI) |
+| `models/` | Các file mô hình AI đã huấn luyện sẵn (`.joblib`) và báo cáo chỉ số (`ai_metrics.json`) |
+| `Báo cáo/Bao_cao_do_an_2.pdf` | Báo cáo Đồ án 2 bản PDF hoàn chỉnh (29 trang, biên dịch XeLaTeX) |
 
 ---
 
@@ -100,8 +102,11 @@ Trình duyệt sẽ mở tại `http://localhost:8501`.
 # Chạy toàn bộ 13 kiểm thử tự động (QA & Safety Verification)
 .\.venv\Scripts\python.exe -m unittest -v test_bess_qa.py
 
-# Chạy kiểm chứng toán học V&V và xuất lại biểu đồ 24h
+# Chạy kiểm chứng toán học V&V và xuất lại biểu đồ chuẩn 22 giờ
 .\.venv\Scripts\python.exe sim_verification_and_plots.py
+
+# Đối chiếu 3 mô hình AI với Baseline (Persistence & Luật ngưỡng tĩnh) + Kẹp biên PV ban đêm
+.\.venv\Scripts\python.exe evaluate_ai_baselines.py
 
 # (Tùy chọn) Sinh lại dữ liệu 30 ngày và huấn luyện lại 3 mô hình AI
 .\.venv\Scripts\python.exe generate_ai_dataset.py
@@ -116,7 +121,7 @@ Trình duyệt sẽ mở tại `http://localhost:8501`.
 | :--- | :--- | :--- |
 | **Kiểm chứng V&V (Cân bằng công suất)** | Sai số cực đại $2.84 \times 10^{-14}\text{ kW}$, Coulomb $8.86 \times 10^{-8}\%$ | Đạt chính xác số học |
 | **Kiểm thử tự động (`test_bess_qa.py`)** | **13 / 13 PASS** (6 kịch bản sự cố, TOU, Lockout, RBAC, AI) | Đạt 100% |
-| **AI Cảnh báo sớm sự cố 16 phút** | `ROC-AUC = 0.9597`, `Recall = 90.91%`, `FAR = 0.40%` | Đạt (báo sớm ổn định) |
+| **AI Cảnh báo sớm sự cố 16 phút** | `ROC-AUC = 0.9597`, `Recall = 90.91%` (`20/22`), `FAR = 0.40%` | Tăng **+27.3% Recall** so với luật ngưỡng tĩnh (`63.64%`) |
 | **AI Phân loại sự cố (`Alarm_Code 0–4`)** | `Macro F1 = 0.9629` | Đạt |
-| **AI Dự báo `+30 phút`** | Solar PV: `MAE = 6.01 kW` ($R^2 = 0.9269$); Phụ tải: `MAE = 15.70 kW` | Đạt |
+| **AI Dự báo `+30 phút`** | PV + kẹp biên đêm (`05:30–18:30`): `MAE = 5.74 kW` ($R^2 = 0.9282$); Phụ tải: `MAE = 15.70 kW` | Giảm **19.4% MAE** (PV) & **21.6% MAE** (Load) so với Persistence |
 | **Độ trễ thời gian thực (Loop + OPC UA)** | Server + 3 AI: `~110 ms` ($p_{95} \le 145\text{ ms}$); đọc lô `asyncua`: `16.64 ms` | Đạt KPI chu kỳ `1.0 s` |
