@@ -13,7 +13,7 @@ Dự án xây dựng một hệ thống **Digital Twin – EMS – OPC UA – SC
 
 ### Tính năng chính
 - **Mô hình vật lý BESS (`bess_model.py`):**
-  - Mô hình điện tương đương **OCV–$R_{\text{int}}$** nội suy theo SOC, giải phương trình bậc hai dòng DC $I_{\mathrm{DC}}$ chính xác.
+  - Mô hình điện tương đương **OCV** – $R_{\mathrm{int}}$ nội suy theo SOC, giải phương trình bậc hai dòng DC $I_{\mathrm{DC}}$ chính xác.
   - Mô hình nhiệt tập trung (Lumped Thermal) có quạt/điều hòa HVAC, nhiệt sự cố $Q_{\text{fault}}$ và cô lập nhiệt khi chạm chập.
   - Suy hao dung lượng SOH theo chu kỳ và lịch; 4 chế độ thời tiết (`45%` nắng đẹp, `28%` mây rải rác, `15%` u ám, `12%` **mưa dầm/âm u** 6–18%).
   - Giới hạn PCS 250 kVA ưu tiên công suất tác dụng $P$, tốc độ biến thiên (*Ramp-rate*) $60\text{ kW/phút}$ và đồng hồ đo đếm PCC.
